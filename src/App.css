@@ -1,0 +1,481 @@
+/* Mobile-first design approach */
+.App {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* Header */
+.app-header {
+  background-color: #646cff;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Stats Section */
+.stats-section {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  flex: 1;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.stat-card.income p {
+  color: #10b981;
+}
+
+.stat-card.expense p {
+  color: #ef4444;
+}
+
+.stat-card.balance p {
+  color: #646cff;
+}
+
+/* Category Breakdown */
+.category-breakdown {
+  margin-bottom: 1.5rem;
+}
+
+.category-breakdown h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.breakdown-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.breakdown-item {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.breakdown-category {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.breakdown-amount {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ef4444;
+}
+
+.breakdown-bar-container {
+  height: 8px;
+  background-color: #f3f4f6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.breakdown-bar {
+  height: 100%;
+  background-color: #646cff;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Dark Mode for Category Breakdown */
+@media (prefers-color-scheme: dark) {
+  .breakdown-item {
+    background-color: #374151;
+  }
+  
+  .breakdown-bar-container {
+    background-color: #4b5563;
+  }
+}
+
+/* Transaction List */
+.transaction-list h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.transaction-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.transaction-item {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.transaction-item.income {
+  border-left: 4px solid #10b981;
+}
+
+.transaction-item.expense {
+  border-left: 4px solid #ef4444;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.transaction-category {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.transaction-date {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.transaction-notes {
+  font-size: 0.875rem;
+  color: #888;
+  font-style: italic;
+}
+
+.transaction-amount {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.transaction-item.income .transaction-amount {
+  color: #10b981;
+}
+
+.transaction-item.expense .transaction-amount {
+  color: #ef4444;
+}
+
+.transaction-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.btn-edit, .btn-delete {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-edit {
+  background-color: #646cff;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #535bf2;
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+}
+
+.empty-state {
+  text-align: center;
+  color: #666;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Add Button */
+.add-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #646cff;
+  color: white;
+  font-size: 2rem;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 100;
+}
+
+.add-btn:hover {
+  background-color: #535bf2;
+  transform: scale(1.1);
+}
+
+/* Form Overlay */
+.form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.form-container {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-container h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.form-radio {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-radio label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.form-radio input[type="radio"] {
+  cursor: pointer;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #646cff;
+  box-shadow: 0 0 0 2px rgba(100, 108, 255, 0.2);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn-cancel, .btn-save {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.btn-cancel {
+  background-color: #f3f4f6;
+  color: #333;
+}
+
+.btn-cancel:hover {
+  background-color: #e5e7eb;
+}
+
+.btn-save {
+  background-color: #646cff;
+  color: white;
+}
+
+.btn-save:hover {
+  background-color: #535bf2;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .App {
+    background-color: #1f2937;
+    color: #f9fafb;
+  }
+  
+  .stat-card,
+  .transaction-item,
+  .empty-state,
+  .form-container {
+    background-color: #374151;
+    color: #f9fafb;
+  }
+  
+  .stat-card h3,
+  .transaction-date,
+  .transaction-notes {
+    color: #d1d5db;
+  }
+  
+  .form-group label {
+    color: #f9fafb;
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background-color: #1f2937;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+  
+  .btn-cancel {
+    background-color: #4b5563;
+    color: #f9fafb;
+  }
+  
+  .btn-cancel:hover {
+    background-color: #6b7280;
+  }
+}
+
+/* Tablet and Desktop Responsiveness */
+@media (min-width: 768px) {
+  .app-main {
+    padding: 2rem;
+  }
+  
+  .transaction-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .transaction-info {
+    flex: 1;
+  }
+  
+  .transaction-amount {
+    flex-shrink: 0;
+  }
+  
+  .transaction-actions {
+    flex-shrink: 0;
+    margin-top: 0;
+  }
+  
+  .add-btn {
+    bottom: 3rem;
+    right: 3rem;
+    width: 70px;
+    height: 70px;
+  }
+  
+  .form-container {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+  
+  .transaction-list h2 {
+    font-size: 1.5rem;
+  }
+  
+  .add-btn {
+    width: 80px;
+    height: 80px;
+    font-size: 2.5rem;
+  }
+}
